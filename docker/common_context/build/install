@@ -25,7 +25,7 @@ install_from_repo() {
     fi;
 
     apt-get update;
-    for package in ${INSTALL_PACKS}; do
+    for package in ${INSTALL_PACKS:-}; do
         apt-get install -yq --no-install-recommends "${package}";
     done;
     apt-get clean;
@@ -44,7 +44,7 @@ install_from_repo() {
 
 install_from_file() {
 
-    for installFile in ${INSTALL_FILES}; do
+    for installFile in ${INSTALL_FILES:-}; do
         dpkg -i "context/distr/${installFile}";
     done;
 
@@ -52,27 +52,50 @@ install_from_file() {
 
 install_from_url() {
 
+    local urlGroups
     local savePath="/tmp/install_deb"
-    
-    for url in ${INSTALL_URLS}; do
 
-        mkdir -p "${savePath}"
+    mkdir -p "${savePath}"
+    # Merge whitespace around '|' to group fallback URLs (url1|url2)
+    echo "${INSTALL_URLS:-}"
+    urlGroups=$(printf '%s' "${INSTALL_URLS:-}" | sed -E ':a;N;$!ba;s/[[:space:]]*\|+[[:space:]]*/|/g')
+    echo "${urlGroups}"
+    for urlGroup in ${urlGroups}; do
 
-       fileName=$(basename "${url}")
-       wget --progress=dot:giga --timeout=30 -O "${savePath}/${fileName}" "${url}";
+        local downloaded=false
+        local fileName=""
+
+        IFS='|' read -ra mirrors <<< "${urlGroup}"
+
+        for url in "${mirrors[@]}"; do
+            fileName=$(basename "${url}")
+            if wget --progress=dot:giga --timeout=30 -O "${savePath}/${fileName}" "${url}"; then
+                downloaded=true
+                break
+            else
+                echo "Warning: Failed to download from ${url}, trying next mirror..." >&2
+                rm -f "${savePath}/${fileName}"
+            fi
+        done
+
+        if [ "${downloaded}" = false ]; then
+            echo "Error: Failed to download from all URLs in group: ${urlGroup}" >&2
+            rm -rf "${savePath}"
+            return 1
+        fi
 
         if [ "${fileName##*.}" = "zip" ]; then
-            unzip "${savePath}/${fileName}" -d "${savePath}"
+            unzip -o "${savePath}/${fileName}" -d "${savePath}"
         elif [ "${fileName##*.}" = "tar" ]; then
             tar -xvf "${savePath}/${fileName}" -C "${savePath}"
-        fi;
+        fi
 
-        for installFile in ${INSTALL_FILES}; do
-            dpkg -i "${savePath}/${installFile}"
-        done;
+    done
 
-        rm -r "${savePath}"
+    for installFile in ${INSTALL_FILES:-}; do
+        dpkg -i "${savePath}/${installFile}"
+    done
 
-    done;
+    rm -rf "${savePath}"
 
 }
