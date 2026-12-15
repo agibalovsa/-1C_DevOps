@@ -1,0 +1,20 @@
+services:
+
+  nexus:
+
+    image: "${NEXUS_TAG:-sonatype/nexus3:latest}"
+    hostname: "${NEXUS_HOSTNAME:-nexus}"
+    environment:
+      TZ: "${TZ}"
+      INSTALL4J_ADD_VM_PARAMS: "${INSTALL4J_ADD_VM_PARAMS}"
+      NEXUS_CONTEXT: "${NEXUS_CONTEXT:-/}"
+    ports:
+      - "${NEXUS_HTTP_PORT:-8081}:8081"
+      - "${NEXUS_HTTPS_PORT:-8443}:8443"
+    volumes:
+      - nexus_data:/nexus-data
+
+volumes:
+  nexus_data:
+    external: true
+    name: "${NEXUS_DATA_VOL:-nexus_data}"

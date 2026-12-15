@@ -1,0 +1,6 @@
+services:
+
+  nexus:
+
+    container_name: "${NEXUS_NAME:-nexus}"
+    restart: always

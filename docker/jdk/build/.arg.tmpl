@@ -4,7 +4,8 @@ OS_TAG="${OS_TAG}"
 
 # ## JDK options
 
-# ## Azul Zulu options
+# ### Azul Zulu options
+
 # > https://www.azul.com/downloads
 
 # > jdk, jre, fx-jdk, fx-jre
@@ -16,7 +17,8 @@ AZUL_VERSION="${AZUL_VERSION}"
 # > Example: 17.0.18+8
 JDK_AZUL_VERSION="${JDK_AZUL_VERSION}"
 
-# ## Axiom options
+# ### Axiom options
+
 # > https://lk.axiomjdk.ru/Axiom-JDK
 
 # > pro, pro-full, runtime-pro, runtime-pro-full
@@ -28,11 +30,12 @@ JDK_AXIOM_VERSION="${JDK_AXIOM_VERSION}"
 [[ "${{JDK_AXIOM_TYPE:0:3}}" = "pro" ]] && JDK_AXIOM_KIT="jdk" || JDK_AXIOM_KIT="jre"
 [[ "${{JDK_AXIOM_TYPE: -4}}" = "full" ]] && JDK_AXIOM_FULL="-full" || JDK_AXIOM_FULL=""
 
-# ## JDK options
+# ### Production options
 
-# Productions: Axiom, AzulZulu
+# > Productions: Axiom, AzulZulu
 JDK_PROD="${JDK_PROD}"
-# First number of version
+
+# > First number of version
 JDK_MAJOR_VERSION="${JDK_MAJOR_VERSION}"
 
 [[ "${{JDK_PROD}}" = "Axiom" ]] && {

@@ -44,6 +44,7 @@ init_stack () {
                 "hasp/compose" "Hasp" off \
                 "fluent-bit/compose" "Fluent Bit" off \
                 "nginx/compose" "Nginx" off \
+                "nexus/compose" "Nexus" off \
                 "opencode/proxy/compose" "Opencode proxy" off \
                 "opensearch/compose" "Open Search" off \
                 "portainer/compose" "Portainer" off \

@@ -6,7 +6,8 @@ OS_TAG="${OS_TAG}"
 
 OC_VERSION="${OC_VERSION}"
 
-OC_MODE="${OC_MODE:-server}" # server, ibsrv, crserver, client, other
+# > server, ibsrv, crserver, client, other
+OC_MODE="${OC_MODE:-server}"
 OC_MODE_SERVER="${OC_MODE_SERVER:-1}"
 OC_MODE_WS="${OC_MODE_WS:-0}"
 OC_MODE_CRS="${OC_MODE_CRS:-0}"
@@ -30,11 +31,12 @@ INSTALL_FILES="1c-enterprise-${{OC_VERSION}}-common${{SUFFIX}}.deb"
 # ### install_from_repo
 
 APTLY_REPO_COMPONENTS="1c main"
-INSTALL_PACKS="1c-enterprise-${{OC_VERSION}}-common" || : 
+INSTALL_PACKS="1c-enterprise-${{OC_VERSION}}-common" || :
 [[ "${{OC_MODE_SERVER}}" = "1" ]] && INSTALL_PACKS="${{INSTALL_PACKS}} 1c-enterprise-${{OC_VERSION}}-server" || :
 [[ "${{OC_MODE_WS}}" = "1" ]] && INSTALL_PACKS="${{INSTALL_PACKS}} 1c-enterprise-${{OC_VERSION}}-ws" || :
 [[ "${{OC_MODE_CRS}}" = "1" ]] && INSTALL_PACKS="${{INSTALL_PACKS}} 1c-enterprise-${{OC_VERSION}}-crs" || :
 [[ "${{OC_MODE_CLIENT}}" = "1" ]] && INSTALL_PACKS="${{INSTALL_PACKS}} 1c-enterprise-${{OC_VERSION}}-client" || :
 
 # ### install_from_url
+
 INSTALL_URLS="${INSTALL_URLS:-stub}"

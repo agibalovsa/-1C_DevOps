@@ -1,0 +1,11 @@
+services:
+
+  nexus:
+
+    configs:
+      - source: nexus_properties
+        target: /nexus-data/etc/nexus.properties
+
+configs:
+  nexus_properties:
+    file: ./configs/nexus.properties

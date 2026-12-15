@@ -3,13 +3,14 @@
 OS_TAG="${OS_TAG}"
 
 # ## SLC options
-# > https://licencecenter.ru/downloads
 
-# Template of version: N.N.N-N
+# > https://licencecenter.ru/downloads
+# > Template of version: N.N.N-N
 SLC_VERSION="${SLC_VERSION}"
-# First and second numbers of version
+
+# > First and second numbers of version
 SLC_MAJOR_VERSION="${SLC_MAJOR_VERSION:-3.0}"
-SLC_TAG=1c/slc:${{SLC_VERSION/-/.}}
+SLC_TAG="1c/slc:${{SLC_VERSION/-/.}}"
 
 # ## Install options
 
