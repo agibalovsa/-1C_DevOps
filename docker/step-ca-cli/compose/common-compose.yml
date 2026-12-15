@@ -16,6 +16,7 @@ services:
       SIGNAL:           "${SIGNAL:-kill?signal=SIGHUP}"
       CERT_FORMAT:      "${CERT_FORMAT:-CRT}"
       BACKGROUND:       "${BACKGROUND:-0}"
+      WEB_ROOT:         "${WEB_ROOT}"
     ports:
       - "${STEP_CA_PORT:-80}:80"
     volumes:
@@ -23,6 +24,7 @@ services:
       - /etc/localtime:/etc/localtime
       - step_ca_certs:/root/.step/certs
       - step_ca_config:/root/.step/config
+      - "step_ca_web_root:${WEB_ROOT:-/usr/share/nginx/html}"
 
 volumes:
   step_ca_certs:
@@ -31,3 +33,6 @@ volumes:
   step_ca_config:
     external: true
     name: ${STEP_CA_CONF_VOL:-step_ca_config}
+  step_ca_web_root:
+    external: true
+    name: "${STEP_CA_WEB_ROOT_VOL:-step_ca_web_root}"

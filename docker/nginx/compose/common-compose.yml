@@ -16,8 +16,15 @@ services:
       - "443:443"
       - "${GITLAB_SSH_PORT:-22155}:${GITLAB_SSH_PORT:-22155}"
       - "${DOCKER_REGISTRY_PORT:-5000}:${DOCKER_REGISTRY_PORT:-5000}"
+    volumes:
+      - nginx_web_root:/usr/share/nginx/html
 
 networks:
   nginx_network:
     name: "${NGINX_NETWORK:-nginx_network}"
     external: true
+
+volumes:
+  nginx_web_root:
+    external: true
+    name: "${NGINX_WEB_ROOT_VOL:-nginx_web_root}"
