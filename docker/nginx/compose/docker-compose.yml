@@ -11,6 +11,8 @@ services:
       GITLAB_SSH_PORT:           "${GITLAB_SSH_PORT}"
       SONAR_URL:                 "${SONAR_URL}"
       SONAR_HTTP_PORT:           "${SONAR_HTTP_PORT}"
+      NEXUS_URL:                 "${NEXUS_URL}"
+      NEXUS_PORT:                "${NEXUS_PORT}"
       PORTAINER_URL:             "${PORTAINER_URL}"
       PORTAINER_HTTPS_PORT:      "${PORTAINER_HTTPS_PORT}"
       OPENSEARCH_URL:            "${OPENSEARCH_URL}"

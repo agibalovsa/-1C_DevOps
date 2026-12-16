@@ -50,6 +50,26 @@ server {
 
   }
 
+  location /{{ or (env "NEXUS_LOCAL") "nexus" }}/ {
+
+    client_max_body_size 0;
+
+    proxy_set_header Host                 $host;
+    proxy_set_header X-Real-IP            $remote_addr;
+    proxy_set_header X-Forwarded-For      $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto    $scheme;
+    proxy_set_header X-Forwarded-Protocol $scheme;
+    proxy_set_header X-Url-Scheme         $scheme;
+    proxy_set_header X-Forwarded-Host     $host;
+
+    proxy_read_timeout    3600s;
+    proxy_send_timeout    3600s;
+    proxy_connect_timeout 3600s;
+
+    proxy_pass {{ or (env "NEXUS_PROTOCOL") "http" }}://{{ or (env "NEXUS_URL") "nexus" }}{{ with env "NEXUS_PORT" }}:{{ . }}{{ end }}/;
+
+  }
+
   location /{{ or (env "GITLAB_LOCAL") "gitlab" }}/ {
 
     client_max_body_size 0;
